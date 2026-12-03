@@ -1,9 +1,9 @@
 consul:
   global:
     name: consul
-    image: hashicorp/consul:2.1.0
+    image: hashicorp/consul:2.1.1
     # renovate: datasource=docker versioning=docker
-    imageK8S: hashicorp/consul-k8s-control-plane:2.1.0
+    imageK8S: hashicorp/consul-k8s-control-plane:2.1.1
     acls:
       manageSystemACLs: true
     metrics:
