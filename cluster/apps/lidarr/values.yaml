@@ -1,7 +1,7 @@
 lidarr:
   image:
     repository: ghcr.io/home-operations/lidarr
-    tag: 3.2.1.5196
+    tag: 4.0.0.5292
   env:
     TZ: Europe/Moscow
   ingress:
