@@ -1,7 +1,7 @@
 jackett:
   image:
     repository: ghcr.io/spirkaa/jackett
-    tag: 0.25.212
+    tag: 0.25.282
   env:
     TZ: Europe/Moscow
   ingress:
