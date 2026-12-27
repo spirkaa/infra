@@ -27,24 +27,33 @@ app-template:
               containerPort: 8191
               protocol: TCP
           probes:
+            startup:
+              enabled: true
+              type: HTTP
+              path: /health
+              port: http
+              spec:
+                periodSeconds: 30
+                timeoutSeconds: 60
+                failureThreshold: 30
             liveness:
               enabled: true
               type: HTTP
               path: /health
               port: http
               spec:
-                initialDelaySeconds: 120
-                periodSeconds: 10
-                failureThreshold: 12
+                periodSeconds: 30
+                timeoutSeconds: 60
+                failureThreshold: 3
             readiness:
               enabled: true
               type: HTTP
               path: /health
               port: http
               spec:
-                initialDelaySeconds: 120
-                periodSeconds: 10
-                failureThreshold: 12
+                periodSeconds: 30
+                timeoutSeconds: 60
+                failureThreshold: 3
           resources:
             requests:
               cpu: 100m
