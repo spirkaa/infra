@@ -1,0 +1,65 @@
+app-template:
+  controllers:
+    main:
+      type: deployment
+      replicas: 1
+      containers:
+        main:
+          image:
+            repository: ghcr.io/germondai/trawl
+            tag: 2.0.1
+            pullPolicy: IfNotPresent
+          env:
+            - name: SESSION_CACHE_DRIVER
+              value: memory
+            - name: BROWSER_POOL_SIZE
+              value: "1"
+            - name: MCP_ENABLED
+              value: "false"
+          ports:
+            - name: http
+              containerPort: 8191
+              protocol: TCP
+          probes:
+            liveness:
+              enabled: true
+              type: HTTP
+              path: /health
+              port: http
+              spec:
+                initialDelaySeconds: 30
+                periodSeconds: 10
+                failureThreshold: 6
+            readiness:
+              enabled: true
+              type: HTTP
+              path: /health
+              port: http
+              spec:
+                initialDelaySeconds: 30
+                periodSeconds: 10
+                failureThreshold: 6
+          resources:
+            requests:
+              cpu: 100m
+              memory: 1Gi
+            limits:
+              memory: 2Gi
+
+  service:
+    main:
+      type: ClusterIP
+      controller: main
+      ports:
+        http:
+          port: 8191
+          targetPort: http
+
+  # Chromium/Camoufox needs a large /dev/shm; docker --shm-size=1gb equivalent.
+  persistence:
+    shm:
+      type: emptyDir
+      medium: Memory
+      sizeLimit: 1Gi
+      globalMounts:
+        - path: /dev/shm
