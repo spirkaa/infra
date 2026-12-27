@@ -10,6 +10,8 @@ jackett:
       ingressClassName: nginx
       annotations:
         kubernetes.io/tls-acme: "true"
+        nginx.ingress.kubernetes.io/proxy-read-timeout: "180"
+        nginx.ingress.kubernetes.io/proxy-send-timeout: "180"
       hosts:
         - host: &host jackett.home.devmem.ru
           paths:
