@@ -29,8 +29,7 @@ app-template:
           probes:
             startup:
               enabled: true
-              type: HTTP
-              path: /health
+              type: TCP
               port: http
               spec:
                 periodSeconds: 30
@@ -38,8 +37,7 @@ app-template:
                 failureThreshold: 30
             liveness:
               enabled: true
-              type: HTTP
-              path: /health
+              type: TCP
               port: http
               spec:
                 periodSeconds: 30
@@ -47,8 +45,7 @@ app-template:
                 failureThreshold: 3
             readiness:
               enabled: true
-              type: HTTP
-              path: /health
+              type: TCP
               port: http
               spec:
                 periodSeconds: 30
