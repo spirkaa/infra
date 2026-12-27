@@ -1,0 +1,74 @@
+app-template:
+  controllers:
+    main:
+      type: deployment
+      replicas: 1
+      annotations:
+        configmap.reloader.stakater.com/reload: "proxy-config"
+      containers:
+        main:
+          envFrom:
+            - configMap: proxy-config
+          image:
+            repository: ghcr.io/thephaseless/byparr
+            digest: sha256:c66fa161187b8fa527bfad7eefa2647ea1c553f77df68cbffd6fe83366d1787b
+            pullPolicy: IfNotPresent
+          env:
+            - name: HOST
+              value: "0.0.0.0"
+            - name: PORT
+              value: "8191"
+            - name: PROXY_SERVER
+              value: http://192.168.10.99:1080
+            - name: BROWSER_TIMEZONE
+              value: Europe/Moscow
+          ports:
+            - name: http
+              containerPort: 8191
+              protocol: TCP
+          probes:
+            liveness:
+              enabled: true
+              type: HTTP
+              path: /health
+              port: http
+              spec:
+                initialDelaySeconds: 120
+                periodSeconds: 10
+                failureThreshold: 12
+            readiness:
+              enabled: true
+              type: HTTP
+              path: /health
+              port: http
+              spec:
+                initialDelaySeconds: 120
+                periodSeconds: 10
+                failureThreshold: 12
+          resources:
+            requests:
+              cpu: 100m
+              memory: 1Gi
+            limits:
+              memory: 2Gi
+
+  service:
+    main:
+      type: ClusterIP
+      controller: main
+      ports:
+        http:
+          port: 8191
+          targetPort: http
+
+  persistence:
+    shm:
+      type: emptyDir
+      medium: Memory
+      sizeLimit: 1Gi
+      globalMounts:
+        - path: /dev/shm
+    tmp:
+      type: emptyDir
+      globalMounts:
+        - path: /tmp
