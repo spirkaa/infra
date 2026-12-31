@@ -7,7 +7,7 @@ app-template:
         main:
           image:
             repository: ghcr.io/germondai/trawl
-            tag: 2.0.1
+            tag: 2.1.0
             pullPolicy: IfNotPresent
           env:
             - name: SESSION_CACHE_DRIVER
